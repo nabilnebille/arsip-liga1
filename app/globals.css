@@ -1,0 +1,91 @@
+/* app/globals.css */
+@import "tailwindcss";
+
+@theme {
+  --color-bg-main: #0B0F19;          /* Sama dengan <main> di layout.tsx */
+  --color-bg-sidebar: #0F1420;       /* Sama dengan panel utama & sidebar */
+  --color-bg-surface: #131A2A;       /* Warna standar semua card */
+  --color-bg-surface-hover: #192236; /* Warna card saat di-hover */
+  --color-border-main: rgba(255, 255, 255, 0.08); /* Sama dengan border layout.tsx */
+  --color-accent: #38bdf8;
+}
+
+@layer base {
+  html {
+    color-scheme: dark; /* Mencegah kontrol bawaan browser (scrollbar/select) berwarna putih */
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-bg-main);
+    background-image:
+      radial-gradient(circle at 18% 0%, rgba(14, 165, 233, 0.08), transparent 42%),
+      radial-gradient(circle at 85% 12%, rgba(59, 130, 246, 0.07), transparent 45%);
+    background-attachment: fixed;
+    color: #f8fafc;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(34, 211, 238, 0.28);
+    color: #ffffff;
+  }
+
+  /* Dukungan standar (Firefox) */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #1e293b transparent;
+  }
+
+  /* Dukungan Chrome, Edge, dan Safari */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: #1e293b;
+    border-radius: 9999px;
+    transition: background-color 0.2s ease;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #22d3ee;
+  }
+
+  /* Jika menggunakan input slider (<input type="range">) */
+  input[type="range"] {
+    accent-color: #22d3ee;
+  }
+}
+
+@layer components {
+  .card-arsip {
+    @apply bg-gradient-to-br from-[#1E263B] via-[#1A1F2E] to-[#121726] border border-white/[0.08] rounded-3xl p-5 shadow-xl shadow-black/25 relative overflow-hidden;
+  }
+
+  .card-arsip-hover {
+    @apply bg-gradient-to-br from-[#1E263B] via-[#1A1F2E] to-[#121726] border border-white/[0.08] rounded-3xl p-5 shadow-xl shadow-black/25 relative overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-cyan-400/45 hover:shadow-cyan-500/10;
+  }
+
+  .input-arsip {
+    @apply bg-[#0F1420]/90 border border-white/[0.08] rounded-xl px-4 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 transition-colors focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/15;
+  }
+
+  .badge-arsip {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#0F1420]/90 border border-white/[0.08] text-slate-200 shadow-sm;
+  }
+
+  .filter-bar-arsip {
+    @apply bg-gradient-to-br from-[#1A2133]/90 via-[#141A29]/90 to-[#0F1420]/95 backdrop-blur-md border border-white/[0.08] rounded-2xl p-3 sm:p-4 shadow-lg shadow-black/25;
+  }
+
+  .filter-search-arsip {
+    @apply w-full h-11 bg-gradient-to-b from-[#131929] to-[#0E1320] border border-white/[0.08] rounded-xl pl-10 pr-4 text-xs sm:text-sm text-slate-100 placeholder:text-slate-500 transition-all duration-200 hover:border-cyan-400/35 focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/15;
+  }
+}
